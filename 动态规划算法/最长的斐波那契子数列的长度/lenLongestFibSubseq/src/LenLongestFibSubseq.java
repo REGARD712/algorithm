@@ -18,7 +18,7 @@ public class LenLongestFibSubseq {
      * @return int
      */
     public int lenLongestFibSubseq(int[] arr) {
-        // 预处理
+        /* 预处理 */
         int n = arr.length;
         // 将arr[i]与下标i绑定
         Map<Integer, Integer> hash = new HashMap<>();
