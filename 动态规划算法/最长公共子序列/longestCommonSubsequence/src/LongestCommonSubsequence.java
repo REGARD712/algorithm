@@ -8,7 +8,7 @@
 public class LongestCommonSubsequence {
 
     /**
-     * 动态规划: 两个数组问题
+     * 动态规划: 最长公共子序列
      *
      * @param text1 第一个字符串
      * @param text2 第二个字符串
