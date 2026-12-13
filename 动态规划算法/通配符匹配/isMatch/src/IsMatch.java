@@ -9,6 +9,8 @@ public class IsMatch {
 
     /**
      * 动态规划
+     * 时间复杂度:O(mxn)
+     * 空间复杂度:O(mxn)
      *
      * @param s 字符串s
      * @param p 通配符字符串p
