@@ -35,6 +35,14 @@ public class MySort {
         quickSort(arr, pivot+1, end);
     }
 
+    /**
+     * Hoare划分数组
+     *
+     * @param arr 待排序数组
+     * @param left 左指针：找比基准值大的数
+     * @param right 右指针：找比基准值小的数
+     * @return int
+     */
     public int patition (int[] arr, int left, int right) {
         // 基准值
         int base = arr[left];
@@ -60,10 +68,45 @@ public class MySort {
         return left;
     }
 
+    /**
+     * 交换数组中的两个元素
+     *
+     * @param arr 待排序数组
+     * @param i 交换的两个元素的下标i
+     * @param j 交换的两个元素的下标j
+     * @return void
+     */
     public void swap(int[] arr, int i, int j) {
         int temp = arr[i];
         arr[i] = arr[j];
         arr[j] = temp;
+    }
+
+    /**
+     * 挖坑法划分数组
+     *
+     * @param arr 待排序数组
+     * @param left 左指针：找比基准值大的数
+     * @param right 右指针：找比基准值小的数
+     * @return int
+     */
+    public int patitionExcavation(int[] arr, int left, int right) {
+        int base = arr[left];
+
+        while (left < right) {
+            while (left < right && arr[right] >= base) {
+                right--;
+            }
+            arr[left] = arr[right];
+
+            while (left < right && arr[left] <= base) {
+                left++;
+            }
+            arr[right] = arr[left];
+        }
+        arr[left] = base;
+
+        return left;
     }
 
 }
