@@ -26,7 +26,7 @@ public class MinDepth {
     int ans = Integer.MAX_VALUE;
 
     /**
-     * dfs
+     * 自顶向下递归
      * 时间复杂度: O(n)
      * 空间复杂度: O(n)
      *
@@ -38,6 +38,13 @@ public class MinDepth {
         return root == null ? 0 : ans;
     }
 
+    /**
+     * dfs
+     *
+     * @param root 二叉树的根节点
+     * @param count 当前深度
+     * @return void
+     */
     public void dfs(TreeNode root, int count) {
         if (root == null) {
             return;
@@ -51,6 +58,29 @@ public class MinDepth {
             return;
         }
 
+        dfs(root.left, count);
+        dfs(root.right, count);
+    }
+
+    /**
+     * 最优性剪枝
+     *
+     * @param root 二叉树的根节点
+     * @param count 当前深度
+     * @return void
+     */
+    public void dfsPrune(TreeNode root, int count) {
+        if (root == null || ++count >= ans) {
+            return;
+        }
+
+        // 遇到叶子节点,更新ans
+        if (root.left == null && root.right == null) {
+            ans = Math.min(ans, count);
+            return;
+        }
+
+        // 递归左右子树
         dfs(root.left, count);
         dfs(root.right, count);
     }
