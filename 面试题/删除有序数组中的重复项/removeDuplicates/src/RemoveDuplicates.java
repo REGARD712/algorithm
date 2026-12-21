@@ -10,6 +10,8 @@ public class RemoveDuplicates {
 
     /**
      * 双指针
+     * 时间复杂度:O(n)
+     * 空间复杂度:O(1)
      *
      * @param nums 有序数组
      * @return int
